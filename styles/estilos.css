@@ -18,7 +18,7 @@
 .slide {
   flex: 0 0 100%;
   scroll-snap-align: start;
-}
+}       
 
 .slide img {
   width: 100%;
@@ -40,4 +40,39 @@
   color: #fff;
   text-decoration: none;
   border-radius: 4px;
+}
+
+.carrusel-2 {
+  width: 100%;
+  max-width: 700px;
+  aspect-ratio: 16 / 9;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.pista {
+  display: flex;
+  width: 400%; /* 100% por cada imagen */
+  height: 100%;
+  animation: deslizar 12s infinite ease-in-out;
+}
+
+.pista li {
+  width: 25%; /* 100% dividido entre 4 imágenes */
+  height: 100%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* Pausa automática al pasar el cursor encima */
+.carrusel:hover .pista {
+  animation-play-state: paused;
+}
+
+@keyframes deslizar {
+  0%, 25%    { transform: translateX(0%); }
+  33.3%, 58% { transform: translateX(-25%); }
+  66.6%, 91% { transform: translateX(-50%); }
+  100%       { transform: translateX(-75%); }
 }
